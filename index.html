@@ -250,7 +250,7 @@ td.mati{color:var(--merah);font-weight:700}
       <div class="panah label"><span>batal di peralihan CPL → CPLS?</span></div>
       <div class="kotak robot"><div class="jam">CPLS</div><div class="isi"><b>Barang discan serial number, keluar gudang</b><small>Kolom J <b>BATAL SEBELUM CPLS</b> · K STATUS CPLS · L NOMOR CPLS</small></div></div>
       <div class="panah label"><span>batal di peralihan CPLS → Packing?</span></div>
-      <div class="kotak robot"><div class="jam">Pack</div><div class="isi"><b>Packing by AWB (reguler)</b><small>Kolom M <b>BATAL SEBELUM PACKING</b> · N STATUS PACKING · O NOMOR PACKING AWB</small></div></div>
+      <div class="kotak robot"><div class="jam">Pack</div><div class="isi"><b>Packing AWB</b><small>Scan nomor pesanan → scan barang-barangnya → dibungkus. Sudah scan Packing AWB = barang terbungkus, siap pickup.<br>Kolom M <b>BATAL SEBELUM PACKING AWB</b> · N STATUS PACKING · O NOMOR PACKING AWB</small></div></div>
       <div class="panah label"><span>batal di peralihan Packing → Pickup?</span></div>
       <div class="kotak ok"><div class="jam">Pickup</div><div class="isi"><b>Diserahkan ke kurir</b><small>Kolom P <b>BATAL SEBELUM PICKUP</b> · Q NOMOR PICKUP · R STATUS PICKUP</small></div></div>
     </div>
@@ -260,7 +260,7 @@ td.mati{color:var(--merah);font-weight:700}
         <tbody>
           <tr><td class="mati">BATAL SEBELUM CPL</td><td>Masih di rak, belum diambil</td><td>Keluarkan dari CPL bila terlanjur masuk; barang tidak diambil</td></tr>
           <tr><td class="mati">BATAL SEBELUM CPLS</td><td>Sudah di CPL, belum discan keluar</td><td>Jangan discan CPLS; kembalikan barang ke rak</td></tr>
-          <tr><td class="mati">BATAL SEBELUM PACKING</td><td>Sudah keluar gudang (CPLS), belum dikemas</td><td><b>Tarik barang</b>, kembalikan ke stok (RI, Remarks = resi)</td></tr>
+          <tr><td class="mati">BATAL SEBELUM PACKING AWB</td><td>Sudah keluar gudang (CPLS), menunggu dibungkus. Pembeli batal di sela CPLS → Packing AWB</td><td><b>Jangan dibungkus.</b> Tarik barang, kembalikan ke stok (RI, Remarks = resi). Kolom ini memastikan barang yang sudah keluar gudang tidak lolos tanpa terdeteksi</td></tr>
           <tr><td class="mati">BATAL SEBELUM PICKUP</td><td>Sudah dikemas, belum diserahkan kurir</td><td>Bongkar paket, kembalikan ke stok</td></tr>
         </tbody>
       </table>
