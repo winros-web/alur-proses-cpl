@@ -226,6 +226,22 @@ td.mati{color:var(--merah);font-weight:700}
     </div>
   </section>
 
+  <section class="bagian">
+    <h2>4. Kolom BATAL sebelum No. CPL</h2>
+    <p>Bot CPL sudah menahan pesanan batal sebelum membuat CPL. Tapi kadang pesanan batal sesudah dicek dan sebelum CPL disimpan, atau masuk lewat CPL manual. Pesanan seperti itu sudah terlanjur masuk CPL. Karena itu di lembar REKAP DO, tepat sebelum kolom No. CPL, ada kolom <b>BATAL SEBELUM CPL</b>. Kolom ini diisi bot, jangan diketik.</p>
+    <div class="tabel-wadah">
+      <table>
+        <thead><tr><th>Contoh</th><th>G · BATAL SEBELUM CPL</th><th>H · STATUS CPL</th><th>I · NO. CPL</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td><b>Normal</b></td><td>(kosong)</td><td>✅</td><td>100001/CPL/2612…</td><td>Pesanan aman, lanjut proses gudang</td></tr>
+          <tr><td><b>Batal, tidak masuk CPL</b></td><td class="mati">⛔ BATAL 08.12</td><td>–</td><td>(kosong)</td><td>Bot sudah menahan, tidak perlu tindakan</td></tr>
+          <tr><td><b>Batal tapi terlanjur CPL</b></td><td class="mati">⛔ BATAL 09.40</td><td>✅</td><td>100001/CPL/2612…</td><td><b>Barang jangan dikirim.</b> Admin keluarkan dari proses gudang</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Baris pesanan yang batal berwarna merah muda (kolom A–F), jadi mudah terlihat. Kolom BATAL yang sama juga ada sebelum CPLS, sebelum Packing AWB, dan sebelum Pickup. Setiap pesanan batal tetap dikabarkan ke grup WA REGULER dan INSTAN.</p>
+  </section>
+
   <p class="kaki">Berlaku mulai Selasa, 1 Desember 2026 · Pesanan batal selalu dikabarkan ke grup REGULER dan INSTAN · PT Svarna Dipa, Gudang Online Daanmogot.</p>
 </div>
 </body>
