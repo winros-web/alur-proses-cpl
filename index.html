@@ -142,6 +142,8 @@ td.mati{color:var(--merah);font-weight:700}
       <div class="panah"></div>
       <div class="kotak robot"><div class="jam">→</div><div class="isi"><b>WMS Import Sales Order</b><small>Pesanan yang sudah diproses bisa ditarik ke WMS.</small></div></div>
       <div class="panah"></div>
+      <div class="kotak admin"><div class="jam">06.45</div><div class="isi"><b>Bot cek kesiapan</b><small>Jalur ke Mac Winros@, WMS, robot Desty, dan WhatsApp dicek. Ada masalah → Joe langsung dikabari WA.</small></div></div>
+      <div class="panah"></div>
       <div class="putaran">
         <div class="judul-putaran">Bot CPL buat CPL otomatis 4 kali</div>
         <div class="baris"><b>07.00</b><span>Pesanan dibayar <b>15.00 kemarin – 07.00</b></span></div>
@@ -266,7 +268,8 @@ td.mati{color:var(--merah);font-weight:700}
         </tbody>
       </table>
     </div>
-    <p>Semua kolom ini diisi bot tiap ±5 menit pada jam gudang (Senin–Sabtu 07.00–21.00) dari WMS View Monitoring dan Desty. Kolom BATAL kosong berarti pesanan aman. Bila terisi, isinya "⛔ BATAL &lt;jam&gt;" dan tetap tertulis sampai tahap Pickup.</p>
+    <p>Semua kolom ini diisi bot tiap ±5 menit pada jam gudang (Senin–Sabtu 07.00–21.00) dari WMS View Monitoring dan Desty. Kolom BATAL kosong berarti pesanan aman. Bila terisi, isinya "⛔ BATAL &lt;jam&gt; - &lt;tindakan&gt;", mulai dari tahap <b>saat pesanan dibatalkan</b> (jam batal dibanding jam CPL dan jam scan CPLS). Tahap yang sudah terlanjur dilewati ditulis <b>"TERLANJUR …"</b>, misalnya "⛔ BATAL 01/12 09.40 - TERLANJUR MASUK CPL".</p>
+    <p>Kabar WA pesanan batal ke grup REGULER dan INSTAN menyebut tahap yang sama dan nama kolomnya di lembar. Setiap akhir hari (Senin–Jumat 17.00, Sabtu 15.00) bot mengirim <b>laporan pesanan nyangkut</b>: pesanan tidak batal yang berhenti di CPL, CPLS, atau Packing AWB.</p>
   </section>
 
   <p class="kaki">Berlaku mulai Selasa, 1 Desember 2026 · Pesanan batal selalu dikabarkan ke grup REGULER dan INSTAN · PT Svarna Dipa, Gudang Online Daanmogot.</p>
