@@ -239,7 +239,33 @@ td.mati{color:var(--merah);font-weight:700}
         </tbody>
       </table>
     </div>
-    <p>Baris pesanan yang batal berwarna merah muda (kolom A–F), jadi mudah terlihat. Kolom BATAL yang sama juga ada sebelum CPLS, sebelum Packing AWB, dan sebelum Pickup. Setiap pesanan batal tetap dikabarkan ke grup WA REGULER dan INSTAN.</p>
+    <p>Baris pesanan yang batal berwarna merah muda (kolom A–F), jadi mudah terlihat. Setiap pesanan batal tetap dikabarkan ke grup WA REGULER dan INSTAN.</p>
+  </section>
+
+  <section class="bagian">
+    <h2>5. Kontrol sesudah CPL: CPLS sampai Pickup</h2>
+    <p>Sesudah CPL dibuat, pesanan di CPL itu lanjut ke <b>CPLS</b> (CPL Scan). Saat CPLS, barang discan dengan <b>serial number</b> dan keluar dari gudang, sehingga WMS mencatatnya. CPL yang sudah punya serial number artinya sudah CPLS. Pesanan bisa batal di masa peralihan antara tiap tahap, jadi setiap tahap punya kolom BATAL sendiri di depannya.</p>
+    <div class="alur">
+      <div class="kotak bot"><div class="jam">CPL</div><div class="isi"><b>Pesanan masuk CPL</b><small>Kolom G <b>BATAL SEBELUM CPL</b> · H STATUS CPL · I NO. CPL</small></div></div>
+      <div class="panah label"><span>batal di peralihan CPL → CPLS?</span></div>
+      <div class="kotak robot"><div class="jam">CPLS</div><div class="isi"><b>Barang discan serial number, keluar gudang</b><small>Kolom J <b>BATAL SEBELUM CPLS</b> · K STATUS CPLS · L NOMOR CPLS</small></div></div>
+      <div class="panah label"><span>batal di peralihan CPLS → Packing?</span></div>
+      <div class="kotak robot"><div class="jam">Pack</div><div class="isi"><b>Packing by AWB (reguler)</b><small>Kolom M <b>BATAL SEBELUM PACKING</b> · N STATUS PACKING · O NOMOR PACKING AWB</small></div></div>
+      <div class="panah label"><span>batal di peralihan Packing → Pickup?</span></div>
+      <div class="kotak ok"><div class="jam">Pickup</div><div class="isi"><b>Diserahkan ke kurir</b><small>Kolom P <b>BATAL SEBELUM PICKUP</b> · Q NOMOR PICKUP · R STATUS PICKUP</small></div></div>
+    </div>
+    <div class="tabel-wadah">
+      <table>
+        <thead><tr><th>Batal terdeteksi di kolom</th><th>Posisi barang</th><th>Yang dilakukan gudang</th></tr></thead>
+        <tbody>
+          <tr><td class="mati">BATAL SEBELUM CPL</td><td>Masih di rak, belum diambil</td><td>Keluarkan dari CPL bila terlanjur masuk; barang tidak diambil</td></tr>
+          <tr><td class="mati">BATAL SEBELUM CPLS</td><td>Sudah di CPL, belum discan keluar</td><td>Jangan discan CPLS; kembalikan barang ke rak</td></tr>
+          <tr><td class="mati">BATAL SEBELUM PACKING</td><td>Sudah keluar gudang (CPLS), belum dikemas</td><td><b>Tarik barang</b>, kembalikan ke stok (RI, Remarks = resi)</td></tr>
+          <tr><td class="mati">BATAL SEBELUM PICKUP</td><td>Sudah dikemas, belum diserahkan kurir</td><td>Bongkar paket, kembalikan ke stok</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Semua kolom ini diisi bot tiap ±5 menit pada jam gudang (Senin–Sabtu 07.00–21.00) dari WMS View Monitoring dan Desty. Kolom BATAL kosong berarti pesanan aman. Bila terisi, isinya "⛔ BATAL &lt;jam&gt;" dan tetap tertulis sampai tahap Pickup.</p>
   </section>
 
   <p class="kaki">Berlaku mulai Selasa, 1 Desember 2026 · Pesanan batal selalu dikabarkan ke grup REGULER dan INSTAN · PT Svarna Dipa, Gudang Online Daanmogot.</p>
