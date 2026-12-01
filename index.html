@@ -123,11 +123,11 @@ td.mati{color:var(--merah);font-weight:700}
         <tbody>
           <tr><td><b>Robot Desty menyala</b></td><td>08.00</td><td><b>06.00</b> (Sabtu juga 06.00)</td></tr>
           <tr><td><b>CPL PAGI</b></td><td>Satu kali, batas 09.00</td><td><b>Dua tahap: 07.00 dan 10.00</b></td></tr>
-          <tr><td><b>CPL SIANG</b></td><td>14.00 dan 15.00</td><td>Tetap <b>14.00 dan 15.00</b></td></tr>
+          <tr><td><b>CPL SIANG</b></td><td>14.00 dan 15.00</td><td><b>13.00 dan 15.00</b> (tahap 1 maju 1 jam, mulai 2 Des 2026)</td></tr>
           <tr><td><b>CPL Sabtu</b></td><td>Satu kali, batas 09.00</td><td><b>Dua tahap: 07.00 dan 13.00</b> (pesanan s.d. 13.00 selesai hari Sabtu)</td></tr>
           <tr><td><b>Yang menjalankan bot CPL</b></td><td>Dijalankan BEN satu per satu</td><td><b>Otomatis terjadwal</b> di Mac Ai@, dicek tiap 2 menit</td></tr>
           <tr><td><b>Kalau CPL gagal</b></td><td>Bot berhenti</td><td><b>Dicoba ulang</b> tiap 10 menit, maksimal 3 kali, lalu WA minta CPL manual</td></tr>
-          <tr><td><b>Sisa pesanan tahap 07.00 / 14.00</b></td><td>Langsung jadi CPL manual</td><td><b>Dicoba lagi otomatis</b> di tahap 10.00 / 15.00</td></tr>
+          <tr><td><b>Sisa pesanan tahap 07.00 / 13.00</b></td><td>Langsung jadi CPL manual</td><td><b>Dicoba lagi otomatis</b> di tahap 10.00 / 15.00</td></tr>
         </tbody>
       </table>
     </div>
@@ -148,8 +148,8 @@ td.mati{color:var(--merah);font-weight:700}
         <div class="judul-putaran">Bot CPL buat CPL otomatis 4 kali</div>
         <div class="baris"><b>07.00</b><span>Pesanan dibayar <b>15.00 kemarin – 07.00</b></span></div>
         <div class="baris"><b>10.00</b><span>Pesanan reguler masuk <b>07.00 – 10.00</b> + sisa tahap 07.00 · <b>tutup PAGI</b></span></div>
-        <div class="baris"><b>14.00</b><span>Pesanan reguler masuk <b>10.00 – 14.00</b></span></div>
-        <div class="baris"><b>15.00</b><span>Pesanan reguler masuk <b>14.00 – 15.00</b> + sisa tahap 14.00 · <b>tutup SIANG</b></span></div>
+        <div class="baris"><b>13.00</b><span>Pesanan reguler masuk <b>10.00 – 13.00</b></span></div>
+        <div class="baris"><b>15.00</b><span>Pesanan reguler masuk <b>13.00 – 15.00</b> + sisa tahap 13.00 · <b>tutup SIANG</b></span></div>
       </div>
       <div class="panah label"><span>tiap tahap → lihat bagian 2</span></div>
       <div class="kotak admin"><div class="jam">Admin</div><div class="isi"><b>Pantau grup WA REGULER</b><small>Kerjakan daftar <b>PERLU CPL MANUAL</b>. CPL <b>instan</b> tetap dibuat manual oleh admin.</small></div></div>
@@ -160,7 +160,7 @@ td.mati{color:var(--merah);font-weight:700}
 
   <section class="bagian">
     <h2>2. Isi satu tahap CPL</h2>
-    <p>Langkah ini sama untuk tahap 07.00, 10.00, 14.00 dan 15.00.</p>
+    <p>Langkah ini sama untuk tahap 07.00, 10.00, 13.00 dan 15.00.</p>
     <div class="alur">
       <div class="kotak bot"><div class="jam">1</div><div class="isi"><b>Cek ulang data terbaru</b><small>Baca lembar REKAP DO, Desty dan WMS. Ambil pesanan yang dibayar dalam jam tahap ini dan belum punya No. CPL.</small></div></div>
       <div class="panah"></div>
@@ -202,7 +202,7 @@ td.mati{color:var(--merah);font-weight:700}
       <div class="tanya">Masih ada pesanan yang belum masuk CPL?</div>
       <div class="cabang">
         <div class="jalur">
-          <div class="panah"></div><span class="tag">TAHAP 07.00 / 14.00</span><div class="panah"></div>
+          <div class="panah"></div><span class="tag">TAHAP 07.00 / 13.00</span><div class="panah"></div>
           <div class="kotak bot"><div class="isi"><b>Dicoba lagi otomatis</b><small>Sisa ikut tahap berikutnya (10.00 atau 15.00). Belum dilempar ke admin.</small></div></div>
         </div>
         <div class="jalur">
@@ -219,7 +219,7 @@ td.mati{color:var(--merah);font-weight:700}
       <table>
         <thead><tr><th>Hari</th><th>Robot Desty</th><th>Tahap CPL bot</th><th>Pesanan setelah tahap terakhir</th></tr></thead>
         <tbody>
-          <tr><td><b>Senin – Jumat</b></td><td>06.00</td><td>07.00 · 10.00 · 14.00 · 15.00</td><td>Ikut 07.00 hari kerja berikutnya</td></tr>
+          <tr><td><b>Senin – Jumat</b></td><td>06.00</td><td>07.00 · 10.00 · 13.00 · 15.00</td><td>Ikut 07.00 hari kerja berikutnya</td></tr>
           <tr><td><b>Sabtu</b></td><td>06.00</td><td>07.00 · 13.00 (tutup Sabtu)</td><td>Dibayar setelah 13.00 ikut 07.00 Senin</td></tr>
           <tr><td><b>Minggu</b></td><td class="mati">Tutup</td><td class="mati">Tidak ada</td><td>Ikut 07.00 Senin</td></tr>
           <tr><td><b>Hari libur</b></td><td class="mati">Tutup</td><td class="mati">Tidak ada</td><td>Ikut 07.00 hari kerja berikutnya</td></tr>
